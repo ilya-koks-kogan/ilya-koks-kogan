@@ -118,7 +118,8 @@ a:focus-visible,
   position: absolute;
   right: 0;
   bottom: 3.2609%;
-  width: 37.5679%;
+  width: max-content;
+  max-width: 100%;
   font-family: "Special Elite", "Courier New", monospace;
   font-size: 30px;
   font-weight: 400;
@@ -197,8 +198,9 @@ a:focus-visible,
 
 .contacts {
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: baseline;
+  grid-template-columns: 1fr;
+  justify-items: center;
+  row-gap: 14px;
   margin-top: 140px;
   border-top: 1px solid #dadada;
   padding-top: 16px;
@@ -209,20 +211,14 @@ a:focus-visible,
   font-variation-settings: "wght" 300, "wdth" 100;
   font-synthesis: none;
   line-height: normal;
-}
-
-.contact-email {
-  justify-self: start;
-}
-
-.contact-account {
-  justify-self: center;
   text-align: center;
 }
 
+.contact-email,
+.contact-account,
 .contact-channel {
-  justify-self: end;
-  text-align: right;
+  justify-self: center;
+  text-align: center;
 }
 
 .contact-email {
@@ -237,15 +233,16 @@ a:focus-visible,
   font: inherit;
   line-height: inherit;
   letter-spacing: inherit;
-  text-align: left;
+  text-align: center;
   cursor: pointer;
 }
 
 .toast {
   position: absolute;
-  left: 0;
+  left: 50%;
   bottom: calc(100% + 8px);
   z-index: 2;
+  translate: -50% 0;
   padding: 6px 10px;
   border: 1px solid #dadada;
   background: #4e4e4e;
@@ -293,31 +290,17 @@ a:focus-visible,
 
   .intro {
     position: static;
-    width: auto;
-    text-align: center;
+    width: max-content;
+    max-width: 100%;
+    margin-left: auto;
+    text-align: right;
   }
+}
 
-  .contacts {
-    grid-template-columns: 1fr;
-    justify-items: center;
-    row-gap: 14px;
+@media (max-width: 768px) {
+  .intro {
+    margin-right: auto;
     text-align: center;
-  }
-
-  .contact-email,
-  .contact-account,
-  .contact-channel {
-    justify-self: center;
-    text-align: center;
-  }
-
-  .email {
-    text-align: center;
-  }
-
-  .toast {
-    left: 50%;
-    translate: -50% 0;
   }
 }
 
